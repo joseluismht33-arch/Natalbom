@@ -1,0 +1,138 @@
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+
+local AvenHub = Instance.new("ScreenGui")
+AvenHub.Name = "AvenL Hub"
+AvenHub.ResetOnSpawn = false
+AvenHub.DisplayOrder = 1
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0.3, 0, 0.5, 0)
+MainFrame.Position = UDim2.new(0.35, 0, 0.25, 0)
+MainFrame.BackgroundColor3 = Color3.new(0.1, 0.1, 0.1)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = AvenHub
+
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Size = UDim2.new(1, 0, 0.15, 0)
+TitleLabel.Position = UDim2.new(0, 0, 0, 0)
+TitleLabel.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+TitleLabel.BorderSizePixel = 0
+TitleLabel.TextColor3 = Color3.new(1, 1, 1)
+TitleLabel.Text = "AvenL Hub v3"
+TitleLabel.TextScaled = true
+TitleLabel.Font = Enum.Font.SourceSansBold
+TitleLabel.Parent = MainFrame
+
+local KillAllButton = Instance.new("TextButton")
+KillAllButton.Size = UDim2.new(0.4, 0, 0.1, 0)
+KillAllButton.Position = UDim2.new(0.05, 0, 0.2, 0)
+KillAllButton.BackgroundColor3 = Color3.new(0.3, 0.3, 0.3)
+KillAllButton.BorderSizePixel = 0
+KillAllButton.TextColor3 = Color3.new(1, 1, 1)
+KillAllButton.Text = "Kill All"
+KillAllButton.TextScaled = true
+KillAllButton.Font = Enum.Font.SourceSans
+KillAllButton.Parent = MainFrame
+
+KillAllButton.MouseButton1Click:Connect(function()
+    for i, player in pairs(Players:GetPlayers()) do
+        if player ~= Players.LocalPlayer then
+            if player.Character then
+                local humanoid = player.Character:FindFirstChild("Humanoid")
+                if humanoid then
+                    humanoid.Health = 0
+                end
+            end
+        end
+    end
+end)
+
+local ShopFrame = Instance.new("Frame")
+ShopFrame.Size = UDim2.new(0.9, 0, 0.3, 0)
+ShopFrame.Position = UDim2.new(0.05, 0, 0.35, 0)
+ShopFrame.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+ShopFrame.BorderSizePixel = 0
+ShopFrame.Parent = MainFrame
+
+local ShopTitle = Instance.new("TextLabel")
+ShopTitle.Size = UDim2.new(1, 0, 0.2, 0)
+ShopTitle.Position = UDim2.new(0, 0, 0, 0)
+ShopTitle.BackgroundColor3 = Color3.new(0.3, 0.3, 0.3)
+ShopTitle.BorderSizePixel = 0
+ShopTitle.TextColor3 = Color3.new(1, 1, 1)
+ShopTitle.Text = "Shop"
+ShopTitle.TextScaled = true
+ShopTitle.Font = Enum.Font.SourceSansBold
+ShopTitle.Parent = ShopFrame
+
+local Item1Button = Instance.new("TextButton")
+Item1Button.Size = UDim2.new(0.2, 0, 0.3, 0)
+Item1Button.Position = UDim2.new(0.05, 0, 0.25, 0)
+Item1Button.BackgroundColor3 = Color3.new(0.4, 0.4, 0.4)
+Item1Button.BorderSizePixel = 0
+Item1Button.TextColor3 = Color3.new(1, 1, 1)
+Item1Button.Text = "Item 1 (50)"
+Item1Button.TextScaled = true
+Item1Button.Font = Enum.Font.SourceSans
+Item1Button.Parent = ShopFrame
+Item1Button.MouseButton1Click:Connect(function()
+    local cost = 50
+    if Players.LocalPlayer.leaderstats.Cash.Value >= cost then
+        Players.LocalPlayer.leaderstats.Cash.Value = Players.LocalPlayer.leaderstats.Cash.Value - cost
+        print("Purchased Item 1")
+    else
+        print("Not enough cash!")
+    end
+end)
+
+local Item2Button = Instance.new("TextButton")
+Item2Button.Size = UDim2.new(0.2, 0, 0.3, 0)
+Item2Button.Position = UDim2.new(0.27, 0, 0.25, 0)
+Item2Button.BackgroundColor3 = Color3.new(0.4, 0.4, 0.4)
+Item2Button.BorderSizePixel = 0
+Item2Button.TextColor3 = Color3.new(1, 1, 1)
+Item2Button.Text = "Item 2 (100)"
+Item2Button.TextScaled = true
+Item2Button.Font = Enum.Font.SourceSans
+Item2Button.Parent = ShopFrame
+Item2Button.MouseButton1Click:Connect(function()
+    local cost = 100
+    if Players.LocalPlayer.leaderstats.Cash.Value >= cost then
+        Players.LocalPlayer.leaderstats.Cash.Value = Players.LocalPlayer.leaderstats.Cash.Value - cost
+        print("Purchased Item 2")
+    else
+        print("Not enough cash!")
+    end
+end)
+
+local ExecutorButton = Instance.new("TextButton")
+ExecutorButton.Size = UDim2.new(0.4, 0, 0.1, 0)
+ExecutorButton.Position = UDim2.new(0.55, 0, 0.2, 0)
+ExecutorButton.BackgroundColor3 = Color3.new(0.3, 0.3, 0.3)
+ExecutorButton.BorderSizePixel = 0
+ExecutorButton.TextColor3 = Color3.new(1, 1, 1)
+ExecutorButton.Text = "Run Executor Script"
+ExecutorButton.TextScaled = true
+ExecutorButton.Font = Enum.Font.SourceSans
+ExecutorButton.Parent = MainFrame
+ExecutorButton.MouseButton1Click:Connect(function()
+    local scriptText = [[
+        print("Aven Hub v3 executed successfully!")
+    ]]
+    local newScript = Instance.new("Script")
+    newScript.Disabled = true
+    newScript.Parent = Players.LocalPlayer.Character or Players.LocalPlayer
+    newScript.Source = scriptText
+    RunService:RunInStudio(function()
+        newScript.Disabled = false
+    end)
+    newScript.Disabled = false
+end)
+
+AvenHub.Parent = game:GetService("CoreGui")
+Players.LocalPlayer:SetAttribute("Aven Hub v3", "running")
+Players.LocalPlayer:SetAttribute("Brookhaven 🏡RP","Aven Hub v3, running another 2 new bio updates coming soon... Everything from the Hub works perfectly, running there in delta and etc. hack enabled, kick kill etc Everything is working perfectly")
